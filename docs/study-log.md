@@ -256,6 +256,34 @@ port mappings. The image ID of the replacement A was not separately inspected.
 - There was no automatic failover or controller maintaining a replica count.
 - This was a controlled manual stop and manual recovery, not an automated chaos
   experiment. Availability and recovery time have not been measured.
-- Cleanup of the two running replicas has not yet been confirmed. Their separate
-  application logs were not supplied as part of the Lesson 02 evidence.
+- The user later supplied a screenshot of `docker stop tfg-replica-a tfg-replica-b`
+  returning both names, confirming shutdown. Their separate application logs were
+  not supplied as part of the Lesson 02 evidence.
 - Kubernetes capacity and behavior remain to be evaluated in the next stage.
+
+## Lesson 03: preparation and resumption - 2026-12-04
+
+Read-only checks on resumption found Kind v0.31.0 and kubectl v1.36.1 installed.
+The Docker CLI still reported version 29.9.1, but could not connect to its Linux
+engine from the assistant's session. Docker Desktop startup must be checked
+before the user creates a learning cluster. This is not a new successful engine
+or container execution test.
+
+The default kubeconfig referenced an earlier context, `kind-cluster-gitops-pro`.
+The lesson therefore specifies a named cluster, `tfg-learning`, and a separate
+ignored local kubeconfig file for all Kubernetes operations.
+
+The prepared guide includes a single-node Kind configuration, an application
+Deployment with two replicas, a ClusterIP Service, an internal HTTP client,
+manual Pod deletion to observe controller-driven replacement, and resource
+snapshots. The Kind node image is pinned to a digest documented for v0.31.0.
+
+The application manifests were rendered offline with `kubectl kustomize`, and the
+Python client's syntax was parsed successfully. The Kind configuration was
+reviewed against the official configuration and release documentation. These
+checks do not validate the Kubernetes API schema or run an experiment.
+
+The assistant has not created a cluster or deployed these manifests. Static
+checks do not establish that the lesson works on the laptop. Kubernetes version,
+Pod replacement, Service requests, resource consumption, and cleanup outcomes
+remain to be collected during the user's guided execution.

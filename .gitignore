@@ -8,3 +8,4 @@ venv/
 .DS_Store
 Thumbs.db
 tmp/
+lessons/03-kubernetes-basics/kubeconfig.local.yaml

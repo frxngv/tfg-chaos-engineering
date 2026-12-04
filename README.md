@@ -9,13 +9,14 @@ The final benchmark application and experimental scope have not been selected ye
 
 ## Current stage
 
-Lesson 01 has been completed. In Lesson 02, the user has verified two simultaneous
-containers using the same image, separate published ports, continued access to B
-after manually stopping A, and successful manual replacement of A. Final cleanup
-of the two replicas is pending. Observations are recorded in the study log.
+Lessons 01 and 02 have been completed, including confirmed shutdown of both
+Docker replicas. The user has verified independent instances, shared image
+identity, separate published ports, and manual replacement. Observations are
+recorded in the study log.
 
 Automatic traffic redistribution and replica replacement have not been configured.
-Kubernetes, monitoring, and automated fault injection have not been tested yet.
+Lesson 03 is prepared for guided Kubernetes execution. Its deployment results,
+monitoring, and automated fault injection remain unverified.
 
 The small application in the first lesson is a learning exercise; the final
 resilience study will use an existing microservices application. See the study
@@ -25,6 +26,7 @@ log for observations and their limitations.
 
 - [Lesson 01: Python application and Docker](lessons/01-containers/README.md)
 - [Lesson 02: Two replicas and port publishing](lessons/02-replicas-and-ports/README.md)
+- [Lesson 03: Kubernetes basics](lessons/03-kubernetes-basics/README.md)
 - [Feasibility study log](docs/study-log.md)
 
 ## Working method
