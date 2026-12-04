@@ -14,9 +14,12 @@ Docker replicas. The user has verified independent instances, shared image
 identity, separate published ports, and manual replacement. Observations are
 recorded in the study log.
 
-Automatic traffic redistribution and replica replacement have not been configured.
-Lesson 03 is prepared for guided Kubernetes execution. Its deployment results,
-monitoring, and automated fault injection remain unverified.
+Lesson 03 is in progress: the user has created a single-node Kind cluster,
+verified its infrastructure Pods, collected an initial resource snapshot, and
+deployed the application with two ready Pods and a ClusterIP Service. The pause
+checkpoint is before browser access via port-forward. HTTP access through the
+Service, automatic Pod replacement, monitoring, and automated fault injection
+remain unverified. Resume instructions are recorded in the study log.
 
 The small application in the first lesson is a learning exercise; the final
 resilience study will use an existing microservices application. See the study

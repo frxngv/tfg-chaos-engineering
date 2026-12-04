@@ -283,7 +283,96 @@ Python client's syntax was parsed successfully. The Kind configuration was
 reviewed against the official configuration and release documentation. These
 checks do not validate the Kubernetes API schema or run an experiment.
 
-The assistant has not created a cluster or deployed these manifests. Static
-checks do not establish that the lesson works on the laptop. Kubernetes version,
-Pod replacement, Service requests, resource consumption, and cleanup outcomes
-remain to be collected during the user's guided execution.
+At preparation time, no cluster had been created or manifests deployed for this
+lesson. Static checks do not establish that the lesson works on the laptop.
+The subsequent user execution is recorded below.
+
+## Lesson 03: cluster creation and initial snapshot - 2026-12-04
+
+The user supplied screenshots showing Docker client and server information
+(Engine 29.9.1), `kind get clusters` reporting no Kind clusters, and successful
+publication of the lesson's preparation commit to GitHub. The user then created
+`tfg-learning` with the supplied Kind configuration and a separate local
+kubeconfig. Kind completed successfully and reported `Ready after 14s`; this is
+tool output, not an independently measured creation or recovery time.
+
+### Node and infrastructure checks
+
+The screenshot of `kubectl get nodes -o wide` showed one Ready control-plane
+node named `tfg-learning-control-plane`, running Kubernetes v1.35.0, Debian
+GNU/Linux 12, a WSL2 Linux kernel, and containerd 2.2.0.
+
+`kubectl get pods -A` showed nine infrastructure Pods, all Running and 1/1 Ready
+with zero restarts at that snapshot: two CoreDNS Pods, etcd, kindnet, the API
+server, controller manager, kube-proxy, scheduler, and local-path provisioner.
+No lesson application Pods were deployed yet.
+
+### Initial node-container resource snapshot
+
+The user ran:
+
+```powershell
+docker stats --no-stream tfg-learning-control-plane
+```
+
+| Field | Observed value |
+| --- | --- |
+| CPU reported by Docker | 19.36% |
+| Memory usage reported by Docker | 550.6 MiB |
+| Memory limit denominator displayed by Docker | 7.432 GiB |
+| Memory percentage reported by Docker | 7.24% |
+| PIDs reported by Docker | 317 |
+
+This is one initial snapshot, not an idle-state average, load-test result, or
+capacity limit measurement. The memory denominator is not the memory consumed
+or a demonstrated reservation. These statistics describe the Kind node container,
+not the complete Windows/WSL/Docker Desktop footprint. The PIDs field is not a
+count of Kubernetes Pods.
+
+At this point, image loading and application deployment were still pending.
+Their subsequent results are recorded below.
+
+## Lesson 03: application deployment and pause checkpoint - 2026-12-04
+
+The user supplied a screenshot of local image inspection returning the recorded
+Lesson 01 image ID, followed by `kind load docker-image` loading that image into
+`tfg-learning-control-plane` without a reported error.
+
+After reviewing `app.yaml`, the user applied it. The screenshot showed creation
+of the Namespace, Deployment, and Service, followed by a successful Deployment
+rollout. The subsequent resource listing showed:
+
+| Resource | Observed state |
+| --- | --- |
+| Deployment `tfg-hello` | 2/2 Ready; two up-to-date and available replicas |
+| Managed ReplicaSet | Desired 2, Current 2, Ready 2 |
+| Application Pods | Two Pods, each Running and 1/1 Ready with zero restarts |
+| Placement | Both application Pods on `tfg-learning-control-plane` |
+| Service `tfg-hello` | ClusterIP `10.96.177.177`, port 80/TCP, selector `app=tfg-hello` |
+
+This verifies resource creation and Kubernetes-reported readiness. It does not
+yet verify an application HTTP response, Service routing, or Pod replacement.
+
+### Resume here
+
+The user paused before starting `kubectl port-forward`. The Deployment's desired
+replica count remains two; no scale-down or cluster deletion was requested.
+No shutdown or restart outcome has yet been observed.
+
+After restarting the laptop, start Docker Desktop and wait for its engine.
+From the lesson directory, inspect the existing environment before attempting
+to recreate anything:
+
+```powershell
+cd C:\Users\frxng\Downloads\uni\tfg\lessons\03-kubernetes-basics
+docker version
+kind get clusters
+kubectl --kubeconfig .\kubeconfig.local.yaml get nodes
+kubectl --kubeconfig .\kubeconfig.local.yaml -n tfg-learning get deployments,pods,services
+```
+
+If the engine, node, or API is unavailable, inspect the existing node container
+and error before taking recovery actions. Retain the local kubeconfig file.
+Once the node and application are ready, continue at section 6 of the lesson
+guide: browser access using port-forward. Internal Service requests, Pod UID
+capture and replacement, comparison resource snapshots, and cleanup follow.
