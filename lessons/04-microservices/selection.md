@@ -87,6 +87,14 @@ Further load, failure injection, and before/after resilience comparisons belong
 to subsequent pilot steps. The upstream demo does not define our experiment's
 SLOs, traffic profile, recovery criterion, or statistical methodology for us.
 
+## Pilot update
+
+The initial deployment, manual shopping journey, resource samples,
+and cleanup have now been completed. The user reported normal responsiveness.
+Online Boutique is retained for the next bounded experiment; feasibility of the
+combined traffic, monitoring, and chaos stack is still open. See the
+[observations and limitations](observations.md).
+
 ## Sources
 
 - [Online Boutique architecture](https://github.com/GoogleCloudPlatform/microservices-demo/tree/5b608cb1dfe317d05e4f1bb8c99b7618452fde87)

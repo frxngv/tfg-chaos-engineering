@@ -5,8 +5,9 @@ project on resilience testing of microservices in a local Kubernetes environment
 
 The immediate goal is to learn the tools, run small reproducible experiments,
 and use the evidence to agree on a manageable project scope with the supervisors.
-Online Boutique v0.10.7 is the first reference-application candidate for a local
-pilot. Its runtime feasibility and the final experimental scope remain open.
+Online Boutique v0.10.7 passed the initial local deployment and manual-shopping
+pilot. Feasibility under additional traffic and tooling, and the final experimental
+scope, remain open.
 
 ## Current stage
 
@@ -22,11 +23,11 @@ and after replacement. Scale-down to zero and the absence of matching applicatio
 Pods were subsequently confirmed. The cluster is retained. These functional
 checks do not establish uninterrupted availability or measure recovery time.
 
-Lesson 04's functional pilot has succeeded: Online Boutique ran with eleven ready
-Pods and a disabled load generator, and the user completed a mock shopping
-journey. Node/host samples show an exploratory memory increase and approximately
-1.43 GiB of host RAM still available afterwards. Final scale-down and the user's
-responsiveness report are pending. Combined traffic, monitoring, and automated
+Lesson 04 is complete: Online Boutique ran with eleven ready Pods and a disabled
+load generator; the user completed a mock shopping journey and reported normal
+laptop responsiveness. The node used about 1.17 GiB in the later samples, while
+about 1.43 GiB of host RAM remained available. Scale-down to zero and the absence
+of namespace Pods were confirmed. Combined traffic, monitoring, and automated
 fault injection remain unverified.
 
 The small application in the first lesson is a learning exercise; the final

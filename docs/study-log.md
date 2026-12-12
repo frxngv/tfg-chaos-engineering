@@ -484,4 +484,15 @@ sample tables and interpretation limits are in the pilot observations file.
 This supports Online Boutique as a provisional candidate for the next local
 experiment. Traffic, monitoring, and chaos tooling have not been tested together,
 and the observed host-memory margin makes incremental measurements important.
-The user's responsiveness report and application cleanup remain pending.
+
+### Responsiveness, cleanup, and lesson completion
+
+The user reported that the laptop had responded normally. This is user-assessed
+responsiveness, not instrumented host-performance evidence. A subsequent
+screenshot confirmed scaling all twelve Deployments in `online-boutique` to
+zero and a namespace query returning no Pods.
+
+Lesson 04 is complete for the initial profile with automatic load disabled. The
+application is stopped and the Kind cluster retained. Online Boutique remains
+the candidate for a bounded traffic/observability experiment; the combined tool
+stack and performance under faults are not yet validated.

@@ -2,8 +2,8 @@
 
 ## Preparation evidence - 2026-12-12
 
-Status: **functional pilot and resource samples collected; cleanup and user
-responsiveness report pending**.
+Status: **initial pilot complete, including user feedback and confirmed
+application scale-down**.
 
 The assistant fetched the release manifest and license from the fixed source
 commit, rendered the local overlay with Kustomize, and performed strict
@@ -34,8 +34,8 @@ Windows physical RAM, application consumption, or a successful deployment.
 | Mock checkout | User confirmed order confirmation was obtained |
 | Application-profile node/host resource samples | Three user samples collected; see below |
 | Pod state and restarts after functional checks | Eleven Pods 1/1 Ready and Running; zero restarts in supplied listing |
-| Detailed events and responsiveness observations | Event history not collected; responsiveness report pending |
-| Scale-down and absence of application Pods | Pending |
+| Detailed events and responsiveness observations | User reported normal responsiveness; detailed event history not collected |
+| Scale-down and absence of application Pods | Confirmed by scale output and an empty namespace Pod listing |
 
 ## Before-deployment baseline - 2026-12-12
 
@@ -143,11 +143,33 @@ isolate a causal per-service memory cost, establish steady state, or determine
 the maximum sustainable workload. CPU values varied substantially within the
 postdeployment samples, and no controlled CPU-cost conclusion is drawn.
 
+## User-reported responsiveness and cleanup
+
+The user assessed that the laptop had responded normally throughout the test.
+This is subjective usability feedback, not a measured UI-latency, paging, or
+host-pressure result.
+
+The user stopped the application profile with:
+
+```powershell
+kubectl --kubeconfig ..\03-kubernetes-basics\kubeconfig.local.yaml -n online-boutique scale deployment --all --replicas=0
+```
+
+The screenshot confirmed scaling all twelve Deployment objects, including the
+already disabled load generator. The subsequent namespace Pod query returned
+`No resources found in online-boutique namespace.` This confirms that no
+application Pods remained in that namespace at the check.
+
+The namespace, Services, ServiceAccounts, cached images, and Kind node were not
+deleted. Redis's upstream `emptyDir` data is temporary and is not preserved
+across Pod removal. Reapplying the local overlay restores the initial profile.
+
 ## Feasibility conclusion
 
 **Provisional result:** Online Boutique v0.10.7 is a workable candidate for the
 next pilot stage on this setup: all eleven intended Pods became ready, a manual
-shopping journey completed, and no restarts appeared in the supplied checks.
+shopping journey completed, no restarts appeared in the supplied checks, and
+the user reported normal laptop responsiveness. Cleanup also completed.
 
 The host had only 1.41-1.48 GiB available physical RAM in the later samples.
 Additional traffic, monitoring, and a chaos controller have not been tested
@@ -156,5 +178,6 @@ full proposed tool stack. This result supports a bounded next experiment, not
 a conclusion that the entire original proposal fits or that performance SLOs
 have been met.
 
-The user's report of laptop responsiveness and final application scale-down
-remain to be collected.
+Lesson 04 is complete for the initial profile without automatic user traffic.
+The next step is a bounded traffic/observability pilot, measuring its additional
+resource use before combining further components.
