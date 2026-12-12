@@ -9,3 +9,4 @@ venv/
 Thumbs.db
 tmp/
 lessons/03-kubernetes-basics/kubeconfig.local.yaml
+lessons/04-microservices/rendered.local.yaml

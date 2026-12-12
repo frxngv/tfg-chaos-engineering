@@ -5,7 +5,8 @@ project on resilience testing of microservices in a local Kubernetes environment
 
 The immediate goal is to learn the tools, run small reproducible experiments,
 and use the evidence to agree on a manageable project scope with the supervisors.
-The final benchmark application and experimental scope have not been selected yet.
+Online Boutique v0.10.7 is the first reference-application candidate for a local
+pilot. Its runtime feasibility and the final experimental scope remain open.
 
 ## Current stage
 
@@ -21,8 +22,9 @@ and after replacement. Scale-down to zero and the absence of matching applicatio
 Pods were subsequently confirmed. The cluster is retained. These functional
 checks do not establish uninterrupted availability or measure recovery time.
 
-The next stage is local feasibility evaluation of an existing microservices
-application. Monitoring and automated fault injection remain unverified.
+Lesson 04 is prepared for guided feasibility evaluation of Online Boutique,
+initially without automatic load generation. Its deployment and runtime results
+are pending. Monitoring and automated fault injection remain unverified.
 
 The small application in the first lesson is a learning exercise; the final
 resilience study will use an existing microservices application. See the study
@@ -34,6 +36,8 @@ log for observations and their limitations.
 - [Lesson 02: Two replicas and port publishing](lessons/02-replicas-and-ports/README.md)
 - [Lesson 03: Kubernetes basics](lessons/03-kubernetes-basics/README.md)
 - [Lesson 03: Observed results](lessons/03-kubernetes-basics/results.md)
+- [Lesson 04: Microservices application pilot](lessons/04-microservices/README.md)
+- [Application selection](lessons/04-microservices/selection.md)
 - [Feasibility study log](docs/study-log.md)
 
 ## Working method

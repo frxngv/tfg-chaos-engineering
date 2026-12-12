@@ -412,3 +412,26 @@ while an old Pod was being removed; its exit code was not inspected.
 Lesson 03 is complete. The application has zero requested replicas, and the
 Kind cluster is retained. The next stage is feasibility evaluation of an existing
 microservices application before agreeing on the revised TFG proposal scope.
+
+## Lesson 04: candidate selection and preparation - 2026-12-12
+
+Online Boutique v0.10.7 was selected as the first reference-application candidate
+after comparing the official repositories suggested by the supervisors. The
+original Sock Shop repository is archived and marked deprecated; no comparative
+runtime test was performed. See the [selection rationale](../lessons/04-microservices/selection.md).
+
+The official release tag resolved to commit
+`5b608cb1dfe317d05e4f1bb8c99b7618452fde87`. Its manifest and license were saved
+unchanged with source URLs and file hashes. The local overlay uses a separate
+namespace, disables the load generator, and changes frontend-external to
+ClusterIP. It retains upstream application code, health probes, and resources.
+
+Static rendering and strict client-side dry-run validation succeeded. The
+profile declares eleven active Pods, requesting 1270m CPU and 1112 MiB memory
+in total, with 2325m CPU and 2030 MiB memory limits. Those are configuration
+values, not runtime consumption. The assistant's approved read-only inspection
+reported sixteen CPUs and approximately 7.43 GiB visible to Docker/the Kind node.
+
+No Online Boutique resources have been deployed during preparation. Image pulls,
+user journeys, same-session node/host resource samples, and cleanup remain
+pending in the [pilot observations record](../lessons/04-microservices/observations.md).
