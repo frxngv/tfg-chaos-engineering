@@ -376,3 +376,30 @@ and error before taking recovery actions. Retain the local kubeconfig file.
 Once the node and application are ready, continue at section 6 of the lesson
 guide: browser access using port-forward. Internal Service requests, Pod UID
 capture and replacement, comparison resource snapshots, and cleanup follow.
+
+## Lesson 03: resumption and automatic Pod replacement - 2026-12-12
+
+The detailed [observed results](../lessons/03-kubernetes-basics/results.md) record
+the user's screenshots and HTTP response from the resumed session.
+
+- Initial Docker-engine and Kubernetes-API connection errors were followed by
+  successful access to the existing cluster. The node was Ready and both
+  application containers had one recorded restart.
+- Browser access through port-forward returned the expected application JSON.
+- An internal Service request sample returned twelve responses: seven from
+  `...nqv8g` and five from `...92cpl`, with zero reported failures.
+- A second node-container snapshot showed 650.3 MiB usage and 15.27% CPU. Its
+  99.7 MiB difference from the earlier snapshot is not an isolated application
+  memory measurement.
+- The user captured Pod UIDs and EndpointSlice destinations, started a watch,
+  and explicitly deleted `tfg-hello-896db89b4-92cpl`.
+- The controller-created replacement `tfg-hello-896db89b4-mfk4n` reached 1/1 Ready.
+  A successful rollout and fresh listing confirmed its new UID and the unchanged
+  UID of the other Pod.
+- The post-replacement Service sample returned eight responses from `...nqv8g`
+  and four from `...mfk4n`, with zero reported failures.
+
+No requests were sampled continuously during deletion, so availability during
+the transition and MTTR have not been measured. Final scale-down is pending;
+the next command in the guide sets this learning Deployment's replica count to
+zero rather than deleting individual Pods again.

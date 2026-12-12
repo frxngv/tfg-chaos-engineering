@@ -14,12 +14,14 @@ Docker replicas. The user has verified independent instances, shared image
 identity, separate published ports, and manual replacement. Observations are
 recorded in the study log.
 
-Lesson 03 is in progress: the user has created a single-node Kind cluster,
-verified its infrastructure Pods, collected an initial resource snapshot, and
-deployed the application with two ready Pods and a ClusterIP Service. The pause
-checkpoint is before browser access via port-forward. HTTP access through the
-Service, automatic Pod replacement, monitoring, and automated fault injection
-remain unverified. Resume instructions are recorded in the study log.
+Lesson 03's core checks are complete: the user has created a single-node Kind
+cluster, deployed two application Pods behind a ClusterIP Service, observed
+automatic replacement after deleting one Pod, and checked HTTP responses before
+and after replacement. Final scale-down remains pending. These functional checks
+do not establish uninterrupted availability or measure recovery time.
+
+The next stage is local feasibility evaluation of an existing microservices
+application. Monitoring and automated fault injection remain unverified.
 
 The small application in the first lesson is a learning exercise; the final
 resilience study will use an existing microservices application. See the study
@@ -30,6 +32,7 @@ log for observations and their limitations.
 - [Lesson 01: Python application and Docker](lessons/01-containers/README.md)
 - [Lesson 02: Two replicas and port publishing](lessons/02-replicas-and-ports/README.md)
 - [Lesson 03: Kubernetes basics](lessons/03-kubernetes-basics/README.md)
+- [Lesson 03: Observed results](lessons/03-kubernetes-basics/results.md)
 - [Feasibility study log](docs/study-log.md)
 
 ## Working method

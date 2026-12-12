@@ -167,19 +167,27 @@ List current Pods, including their UIDs:
 kubectl --kubeconfig .\kubeconfig.local.yaml -n tfg-learning get pods -l app=tfg-hello -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,PHASE:.status.phase
 ```
 
-Copy exactly one of these application Pod names into the variable below. Do not
-use a node name, a Pod from another namespace, or a name invented from the example:
+Start a watch in the current terminal before deletion so fast replacement events
+can be observed:
+
+```powershell
+kubectl --kubeconfig .\kubeconfig.local.yaml -n tfg-learning get pods -l app=tfg-hello --watch
+```
+
+Open a second PowerShell terminal and change to this lesson's directory. Copy
+exactly one application Pod name from the initial listing into the variable
+below. Do not use a node name, another namespace's Pod, or an invented example:
 
 ```powershell
 $lessonPodToDelete = "paste-one-application-pod-name-here"
 kubectl --kubeconfig .\kubeconfig.local.yaml -n tfg-learning delete pod $lessonPodToDelete
-kubectl --kubeconfig .\kubeconfig.local.yaml -n tfg-learning get pods -l app=tfg-hello --watch
 ```
 
-Observe a replacement Pod being created and becoming ready, then stop watching
-with Ctrl+C. A deleted Pod is replaced by a new Pod, not revived under the same
-UID. Controller reconciliation is asynchronous; two ready replicas need not be
-present at every instant during replacement.
+In the first terminal, observe the replacement being created and becoming ready,
+then stop watching with Ctrl+C. A deleted Pod is replaced by a new Pod, not
+revived under the same UID. Controller reconciliation is asynchronous; two ready
+replicas need not be present at every instant during replacement. Watch output
+contains successive events; use a fresh listing to check the final state.
 
 Wait for the Deployment and repeat the UID listing and internal Service check:
 
@@ -211,6 +219,9 @@ guide whether to retain or remove this named cluster before a larger benchmark.
 Record tool and server versions, the application image ID, initial and replacement
 Pod names/UIDs, HTTP responses, resource snapshots, errors, and final replica state.
 Separate the expected behavior above from what was actually observed.
+
+The [observed results](results.md) document the user's execution separately from
+these reproduction instructions.
 
 ## References
 
