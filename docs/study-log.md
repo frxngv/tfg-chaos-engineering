@@ -434,4 +434,54 @@ reported sixteen CPUs and approximately 7.43 GiB visible to Docker/the Kind node
 
 No Online Boutique resources have been deployed during preparation. Image pulls,
 user journeys, same-session node/host resource samples, and cleanup remain
-pending in the [pilot observations record](../lessons/04-microservices/observations.md).
+pending in the [pilot observations record](../lessons/04-microservices/observations.md)
+at preparation time. The user subsequently collected the baseline below.
+
+### Same-session predeployment baseline
+
+The user confirmed the node was Ready and the Lesson 03 Deployment remained at
+zero replicas. Three screenshots between 18:27 and 18:30 Europe/Madrid showed
+node-container memory of 637.7, 647.6, and 630.8 MiB; Docker-reported CPU of
+17.78%, 17.70%, and 16.52%; and Windows available physical RAM of 3.15, 3.12,
+and 3.12 GiB out of 15.35 GiB total. The individual samples and sampling limits
+are recorded in the pilot observations file.
+
+The simple sample means are 638.7 MiB node memory and 3.13 GiB available host
+RAM. These are baseline observations, not proof of capacity for the proposed
+stack. Online Boutique deployment and the postdeployment comparison remain
+pending.
+
+### Initial Online Boutique readiness
+
+The user deployed the local profile and supplied watch output, reporting all
+eleven intended Pods Running and Ready. A subsequent assistant read-only API
+check confirmed eleven ready containers, zero recorded restarts, and a disabled
+load generator (0/0). Resolved image IDs and the queried replica counts were
+saved in the lesson's [evidence snapshot](../lessons/04-microservices/evidence/initial-image-identities.json).
+
+The next step is browser access through the frontend Service, followed by user
+journey checks and postdeployment resource samples. Readiness alone does not
+establish that those operations succeed or that the full planned stack fits.
+
+### Functional checks and resource comparison
+
+The user subsequently confirmed successful catalog and product-detail browsing,
+followed by completion of the cart/mock-checkout workflow and order confirmation.
+These are functional user confirmations, not automated success-rate or latency
+measurements.
+
+Three screenshots between 18:59 and 19:04 Europe/Madrid showed node memory of
+1.180, 1.167, and 1.168 GiB; Docker-reported CPU of 23.60%, 12.19%, and 18.93%;
+and Windows available physical RAM of 1.48, 1.41, and 1.41 GiB. A fresh Pod
+listing showed all eleven Pods 1/1 Ready and Running with zero recorded restarts.
+
+The simple node-memory mean was about 1.172 GiB, approximately 561.1 MiB above
+the sampled baseline. Mean available Windows RAM decreased from 3.13 GiB to
+about 1.43 GiB. These are different measurement scopes; neither their difference
+nor the Windows change alone isolates application memory consumption. Full
+sample tables and interpretation limits are in the pilot observations file.
+
+This supports Online Boutique as a provisional candidate for the next local
+experiment. Traffic, monitoring, and chaos tooling have not been tested together,
+and the observed host-memory margin makes incremental measurements important.
+The user's responsiveness report and application cleanup remain pending.

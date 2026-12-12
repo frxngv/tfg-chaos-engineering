@@ -22,9 +22,12 @@ and after replacement. Scale-down to zero and the absence of matching applicatio
 Pods were subsequently confirmed. The cluster is retained. These functional
 checks do not establish uninterrupted availability or measure recovery time.
 
-Lesson 04 is prepared for guided feasibility evaluation of Online Boutique,
-initially without automatic load generation. Its deployment and runtime results
-are pending. Monitoring and automated fault injection remain unverified.
+Lesson 04's functional pilot has succeeded: Online Boutique ran with eleven ready
+Pods and a disabled load generator, and the user completed a mock shopping
+journey. Node/host samples show an exploratory memory increase and approximately
+1.43 GiB of host RAM still available afterwards. Final scale-down and the user's
+responsiveness report are pending. Combined traffic, monitoring, and automated
+fault injection remain unverified.
 
 The small application in the first lesson is a learning exercise; the final
 resilience study will use an existing microservices application. See the study
