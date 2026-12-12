@@ -14,11 +14,12 @@ Docker replicas. The user has verified independent instances, shared image
 identity, separate published ports, and manual replacement. Observations are
 recorded in the study log.
 
-Lesson 03's core checks are complete: the user has created a single-node Kind
+Lesson 03 is complete: the user has created a single-node Kind
 cluster, deployed two application Pods behind a ClusterIP Service, observed
 automatic replacement after deleting one Pod, and checked HTTP responses before
-and after replacement. Final scale-down remains pending. These functional checks
-do not establish uninterrupted availability or measure recovery time.
+and after replacement. Scale-down to zero and the absence of matching application
+Pods were subsequently confirmed. The cluster is retained. These functional
+checks do not establish uninterrupted availability or measure recovery time.
 
 The next stage is local feasibility evaluation of an existing microservices
 application. Monitoring and automated fault injection remain unverified.

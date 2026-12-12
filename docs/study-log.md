@@ -353,7 +353,7 @@ rollout. The subsequent resource listing showed:
 This verifies resource creation and Kubernetes-reported readiness. It does not
 yet verify an application HTTP response, Service routing, or Pod replacement.
 
-### Resume here
+### Historical pause checkpoint (2026-12-04)
 
 The user paused before starting `kubectl port-forward`. The Deployment's desired
 replica count remains two; no scale-down or cluster deletion was requested.
@@ -400,6 +400,15 @@ the user's screenshots and HTTP response from the resumed session.
   and four from `...mfk4n`, with zero reported failures.
 
 No requests were sampled continuously during deletion, so availability during
-the transition and MTTR have not been measured. Final scale-down is pending;
-the next command in the guide sets this learning Deployment's replica count to
-zero rather than deleting individual Pods again.
+the transition and MTTR have not been measured.
+
+### Final scale-down and completion
+
+The user supplied a screenshot confirming a successful scale of the learning
+Deployment to zero. Repeated `get pods -l app=tfg-hello` queries progressed from
+terminating Pods to no matching resources. The observed `Error` status occurred
+while an old Pod was being removed; its exit code was not inspected.
+
+Lesson 03 is complete. The application has zero requested replicas, and the
+Kind cluster is retained. The next stage is feasibility evaluation of an existing
+microservices application before agreeing on the revised TFG proposal scope.

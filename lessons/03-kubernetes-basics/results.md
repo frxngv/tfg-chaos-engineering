@@ -123,6 +123,25 @@ These statistics cover the node container rather than the whole Windows, WSL,
 and Docker Desktop footprint. They are point observations, not steady-state
 averages or maximum-capacity measurements.
 
+## Final scale-down
+
+The user ran:
+
+```powershell
+kubectl --kubeconfig .\kubeconfig.local.yaml -n tfg-learning scale deployment/tfg-hello --replicas=0
+```
+
+Kubernetes confirmed the Deployment was scaled. Successive filtered Pod listings
+showed the application Pods terminating, then an `Error` status for the remaining
+old Pod, and finally `No resources found in tfg-learning namespace.` The final
+query selected `app=tfg-hello`, confirming that no matching application Pods
+remained. No termination exit code was inspected.
+
+This changes the desired replica count instead of deleting Pods while requesting
+replacement. The Deployment, Service, namespace, and Kind node were not targeted
+for deletion. The application is stopped; the retained cluster infrastructure
+can still consume resources. Reapplying `app.yaml` declares two replicas again.
+
 ## Outcome and remaining work
 
 - A two-replica Deployment and a ClusterIP Service were created successfully.
@@ -134,8 +153,8 @@ averages or maximum-capacity measurements.
   has not been demonstrated.
 - Probes, resource requests/limits, HPA, monitoring, and automated fault injection
   have not been evaluated.
-- Final scale-down and cleanup verification are pending.
+- Scale-down to zero completed, and no matching application Pods remained.
 
-The next step is to finish the lesson's cleanup, then evaluate an existing
-microservices application's local resource requirements for the feasibility
-study and revised project proposal.
+Lesson 03 is complete. The next step is to evaluate an existing microservices
+application's local resource requirements for the feasibility study and revised
+project proposal.
